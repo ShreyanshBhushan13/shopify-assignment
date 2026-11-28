@@ -17,10 +17,51 @@ If you are reviewing this project without a technical background, here is what e
 
 ---
 
+## Demo Recording & Screenshots
+
+- **Walkthrough Video:** [Watch `Shopify-Assessment.mp4`](./demo/Shopify-Assessment.mp4) *(end-to-end live demo across Parts 1, 2, and 3 connected to `store-uzjqcvcb.myshopify.com`)*
+
+### Part 1 — Reusable Storefront Section
+| Desktop Slider & Live Products | Tablet Responsive Preview |
+| :---: | :---: |
+| ![Part 1 Desktop Slider](./demo/screenshots/part1-storefront-products-desktop.jpg) | ![Part 1 Tablet Preview](./demo/screenshots/part1-storefront-tablet-responsive.png) |
+
+### Part 2 — Shopify Admin GraphQL Product & Inventory Management
+| Live Store Catalog & Stock | Status Filtering (`DRAFT` / `ARCHIVED` / `ACTIVE`) |
+| :---: | :---: |
+| ![Part 2 Live Products](./demo/screenshots/part2-products-after-update.png) | ![Part 2 Status Filters](./demo/screenshots/part2-products-filter-archived.png) |
+
+### Part 3 — Centralized Multi-Store Audit Logs (IST) & Architecture
+| Multi-Store Audit Feed (IST & Off-Hours) | Field-Level Before/After Diff Modal |
+| :---: | :---: |
+| ![Part 3 Audit Logs Dashboard](./demo/screenshots/part3-audit-logs-dashboard.png) | ![Part 3 Field-Level Diff Modal](./demo/screenshots/part3-audit-event-diff-modal.jpg) |
+
+| Event-Driven Architecture Flow | Coverage Matrix & Walkthrough Decisions |
+| :---: | :---: |
+| ![Part 3 Architecture Diagram](./demo/screenshots/part3-architecture-diagram.png) | ![Part 3 Limitations & Walkthrough](./demo/screenshots/part3-limitations-and-walkthrough.jpg) |
+
+<details>
+<summary>View additional screenshots (View All modal, Theme Editor toggles, status filters &amp; off-hours log view)</summary>
+
+| Screenshot | Description |
+| :---: | :--- |
+| ![Part 1 View All Modal](./demo/screenshots/part1-storefront-view-all-modal.png) | **Part 1 — View All Modal:** Lists all 11 active store products synced from Shopify |
+| ![Part 1 Featured Badge](./demo/screenshots/part1-storefront-featured-badge.png) | **Part 1 — Metafield Badge:** Product card displaying the `FEATURED` badge |
+| ![Part 1 Theme Editor Toggles](./demo/screenshots/part1-storefront-theme-toggles.png) | **Part 1 — Theme Controls:** Slider, arrows, View All, metafield badges & multi-instance toggles |
+| ![Part 2 Before Update](./demo/screenshots/part2-products-all-live.png) | **Part 2 — Before Update:** Product `Sanskar` (`30 in stock`) before live GraphQL update |
+| ![Part 2 Active Filter](./demo/screenshots/part2-products-filter-active.png) | **Part 2 — Active Filter:** Filtered view showing `ACTIVE` products |
+| ![Part 2 Draft Filter](./demo/screenshots/part2-products-filter-draft.png) | **Part 2 — Draft Filter:** Filtered view showing `DRAFT` products |
+| ![Part 3 Off-Hours Flag](./demo/screenshots/part3-audit-logs-off-hours.jpg) | **Part 3 — Off-Hours Flag:** Audit rows showing `Off-Hours` badge and IST timestamps |
+
+</details>
+
+---
+
 ## Project Structure (Where Everything Lives)
 
 | Folder / File | Purpose |
 | :--- | :--- |
+| [`demo/`](./demo/Shopify-Assessment.mp4) | Screen recording (`Shopify-Assessment.mp4`) and screenshots (`demo/screenshots/`) of the live app |
 | [`part1-theme/`](./part1-theme/README-PART1.md) | Reusable Shopify OS 2.0 Liquid section, card snippet, scoped CSS, vanilla JS slider, and example JSON template |
 | [`backend/`](./backend/server.js) | Node.js + Express backend, Shopify Admin GraphQL (`2025-01`) client, SQLite database, webhook security & audit engine |
 | [`public/`](./public/index.html) | 4-tab web workbench (**Storefront Studio**, **Products & GraphQL**, **Master Audit Logs**, **Architecture & Walkthrough**) |
