@@ -1,0 +1,142 @@
+{%- comment -%}
+  Reusable card snippet for the Multipurpose Listing section.
+  Supports: products, collections, articles, pages.
+  Handles missing images, optional fields, and custom metafields gracefully.
+{%- endcomment -%}
+
+{%- liquid
+  assign card_title = item.title | default: 'Untitled'
+  assign card_url = item.url | default: '#'
+  assign card_image = blank
+  assign card_alt = card_title
+  assign image_sizes = '(min-width: 1024px) calc(100vw / ' | append: desktop_cols | append: '), (min-width: 640px) 45vw, 80vw'
+
+  case card_type
+    when 'products'
+      assign card_image = item.featured_image | default: item.featured_media.preview_image
+      if card_image != blank and card_image.alt != blank
+        assign card_alt = card_image.alt
+      endif
+      assign badge_text = blank
+      if show_metafield and item.metafields.custom.highlight_badge != blank
+        assign badge_text = item.metafields.custom.highlight_badge.value
+      endif
+
+    when 'collections'
+      assign card_image = item.image | default: item.featured_image
+      if card_image != blank and card_image.alt != blank
+        assign card_alt = card_image.alt
+      endif
+      assign badge_text = blank
+      if show_metafield and item.metafields.custom.collection_tag != blank
+        assign badge_text = item.metafields.custom.collection_tag.value
+      endif
+
+    when 'articles'
+      assign card_image = item.image
+      if card_image != blank and card_image.alt != blank
+        assign card_alt = card_image.alt
+      endif
+
+    when 'pages'
+      if custom_image != blank
+        assign card_image = custom_image
+      elsif item.metafields.custom.featured_image != blank
+        assign card_image = item.metafields.custom.featured_image.value
+      endif
+      if card_image != blank and card_image.alt != blank
+        assign card_alt = card_image.alt
+      endif
+  endcase
+-%}
+
+<article class="mpl-card mpl-card--{{ card_type }}">
+  <a class="mpl-card__media-link" href="{{ card_url }}" tabindex="-1" aria-hidden="true">
+    <div class="mpl-card__media">
+      {%- if card_image != blank -%}
+        {{
+          card_image
+          | image_url: width: 900
+          | image_tag:
+            loading: 'lazy',
+            decoding: 'async',
+            widths: '240, 360, 540, 720, 900',
+            sizes: image_sizes,
+            alt: card_alt,
+            class: 'mpl-card__img'
+        }}
+      {%- else -%}
+        <div class="mpl-card__placeholder" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+      {%- endif -%}
+
+      {%- if badge_text != blank -%}
+        <span class="mpl-card__badge">{{ badge_text | escape }}</span>
+      {%- endif -%}
+    </div>
+  </a>
+
+  <div class="mpl-card__body">
+    {%- if card_type == 'articles' and item.published_at != blank -%}
+      <time class="mpl-card__meta" datetime="{{ item.published_at | date: '%Y-%m-%d' }}">
+        {{ item.published_at | date: '%b %d, %Y' }}
+      </time>
+    {%- endif -%}
+
+    <h3 class="mpl-card__title">
+      <a class="mpl-card__title-link" href="{{ card_url }}">
+        {{ card_title | escape }}
+      </a>
+    </h3>
+
+    {%- case card_type -%}
+      {%- when 'products' -%}
+        <div class="mpl-card__price-row">
+          {%- if item.available == false -%}
+            <span class="mpl-card__status-pill">Sold out</span>
+          {%- endif -%}
+          <span class="mpl-card__price">
+            {{ item.price | money }}
+          </span>
+          {%- if item.compare_at_price > item.price -%}
+            <s class="mpl-card__compare-price" aria-label="Original price">
+              {{ item.compare_at_price | money }}
+            </s>
+          {%- endif -%}
+        </div>
+
+      {%- when 'collections' -%}
+        {%- if item.description != blank -%}
+          <p class="mpl-card__excerpt">
+            {{ item.description | strip_html | truncatewords: 18 }}
+          </p>
+        {%- endif -%}
+
+      {%- when 'articles' -%}
+        {%- assign article_text = item.excerpt_or_content | strip_html | truncatewords: 20 -%}
+        {%- if article_text != blank -%}
+          <p class="mpl-card__excerpt">{{ article_text }}</p>
+        {%- endif -%}
+
+      {%- when 'pages' -%}
+        {%- liquid
+          assign page_text = blank
+          if custom_excerpt != blank
+            assign page_text = custom_excerpt
+          elsif item.metafields.custom.summary != blank
+            assign page_text = item.metafields.custom.summary.value
+          elsif item.content != blank
+            assign page_text = item.content | strip_html | truncatewords: 20
+          endif
+        -%}
+        {%- if page_text != blank -%}
+          <p class="mpl-card__excerpt">{{ page_text }}</p>
+        {%- endif -%}
+    {%- endcase -%}
+  </div>
+</article>

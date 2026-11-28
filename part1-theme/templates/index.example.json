@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "multipurpose_products": {
+      "type": "multipurpose-listing",
+      "settings": {
+        "content_type": "products",
+        "heading": "Featured Products",
+        "subheading": "Best sellers dynamically loaded from your catalog",
+        "max_items": 8,
+        "desktop_columns": 4,
+        "mobile_card_size": "1.25",
+        "card_spacing": 20,
+        "enable_slider": true,
+        "show_arrows": true,
+        "show_view_all": true,
+        "cta_text": "Shop all",
+        "cta_url": "/collections/all"
+      }
+    },
+    "multipurpose_articles": {
+      "type": "multipurpose-listing",
+      "settings": {
+        "content_type": "articles",
+        "heading": "From the Journal",
+        "subheading": "Latest stories and guides",
+        "max_items": 6,
+        "desktop_columns": 3,
+        "mobile_card_size": "1.25",
+        "card_spacing": 20,
+        "enable_slider": true,
+        "show_arrows": true,
+        "show_view_all": true,
+        "cta_text": "Read blog",
+        "cta_url": "/blogs/news"
+      }
+    }
+  },
+  "order": [
+    "multipurpose_products",
+    "multipurpose_articles"
+  ]
+}

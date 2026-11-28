@@ -1,0 +1,26 @@
+{
+  "name": "shopify-technical-assignment",
+  "version": "1.0.0",
+  "description": "Three-part Shopify Technical Assignment: Reusable Liquid Listing Section, GraphQL Product Management API, and Centralized Multi-Store Audit Log MVP.",
+  "main": "backend/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "shopify",
+    "liquid",
+    "graphql",
+    "admin-api",
+    "webhooks",
+    "audit-logs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

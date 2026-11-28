@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "Shopify Technical Assignment — Parts 2 & 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Part 2 - List Products (Cursor & Status)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?limit=5&status=ACTIVE" }
+    },
+    {
+      "name": "Part 2 - Create Product + Inventory",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Selvedge Canvas Tote\",\n  \"description\": \"Heavyweight 18oz Japanese canvas tote\",\n  \"vendor\": \"Atelier Nord\",\n  \"productType\": \"Accessories\",\n  \"status\": \"ACTIVE\",\n  \"tags\": [\"canvas\", \"new-arrival\"],\n  \"price\": 75.00,\n  \"compareAtPrice\": 92.00,\n  \"inventoryQuantity\": 24\n}"
+        }
+      }
+    },
+    {
+      "name": "Part 2 - Update Product & Inventory",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/products/8101001",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Merino Travel Crewneck (Updated)\",\n  \"status\": \"ACTIVE\",\n  \"price\": 132.00,\n  \"inventoryQuantity\": 35\n}"
+        }
+      }
+    },
+    {
+      "name": "Part 2 - Bulk Update Products",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/products/bulk",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ids\": [\"gid://shopify/Product/8101001\", \"gid://shopify/Product/8101002\"],\n  \"status\": \"ACTIVE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Part 3 - Connect Store",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/stores/connect",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storeName\": \"Kyoto Pop-up\",\n  \"shopDomain\": \"kyoto-popup.myshopify.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Part 3 - Query Audit Activities",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/activities?limit=10" }
+    },
+    {
+      "name": "Part 3 - Export CSV",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/activities/export" }
+    },
+    {
+      "name": "Part 3 - Webhook Deliveries & DLQ",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/webhooks/deliveries" }
+    },
+    {
+      "name": "Part 3 - High-Risk Slack/Email Alerts",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/activities/alerts" }
+    }
+  ]
+}
